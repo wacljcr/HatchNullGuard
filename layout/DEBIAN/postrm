@@ -1,0 +1,6 @@
+#!/bin/sh
+JR=$(/usr/bin/jbroot 2>/dev/null || echo /var/jb); JR=${JR%/}
+TI="$JR/usr/lib/TweakInject"
+DL="$JR/Library/MobileSubstrate/DynamicLibraries"
+[ -d "$TI" ] && [ ! -e "$DL" ] && [ ! -L "$DL" ] && ln -s "$TI" "$DL"
+exit 0

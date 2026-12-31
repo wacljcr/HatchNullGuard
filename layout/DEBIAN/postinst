@@ -1,0 +1,9 @@
+#!/bin/sh
+JR=$(/usr/bin/jbroot 2>/dev/null || echo /var/jb); JR=${JR%/}
+TI="$JR/usr/lib/TweakInject"
+DL="$JR/Library/MobileSubstrate/DynamicLibraries"
+[ -d "$TI" ] && [ ! -e "$DL" ] && [ ! -L "$DL" ] && ln -s "$TI" "$DL"
+# RootHide 下 ad-hoc/fakesign dylib 必须进 trustcache，否则 ellekit 自愈会删掉它
+[ -x /usr/bin/jbctl ] && /usr/bin/jbctl trustcache add "$TI/HatchNullGuard.dylib" 2>/dev/null || true
+chmod 0755 "$TI/HatchNullGuard.dylib" 2>/dev/null || true
+exit 0

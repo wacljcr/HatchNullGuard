@@ -1,0 +1,3 @@
+#!/bin/sh
+# 绝不删除 / 改动 DynamicLibraries 符号链接（属于 ellekit）
+exit 0

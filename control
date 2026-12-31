@@ -1,0 +1,10 @@
+Package: com.yzdmm.hatchnullguard
+Name: HatchNullGuard
+Version: 1.0.1
+Architecture: iphoneos-arm64
+Depends: mobilesubstrate (>= 0.9.7000) | ellekit
+Maintainer: yzdmm
+Author: yzdmm
+Section: Tweaks
+Installed-Size: 64
+Description: Muse from Meta (com.facebook.hatch) 在 iOS 16 + Encore-Lite 下的 objc_retain 空 isa 闪退兜底补丁；仅注入 HatchApp，拦截日志写到 /var/tmp/HatchNullGuard.log

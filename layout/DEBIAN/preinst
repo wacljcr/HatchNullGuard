@@ -1,0 +1,7 @@
+#!/bin/sh
+# RootHide / relaxin 隐根：ellekit 要求 DynamicLibraries 是指向 TweakInject 的符号链接
+JR=$(/usr/bin/jbroot 2>/dev/null || echo /var/jb); JR=${JR%/}
+TI="$JR/usr/lib/TweakInject"
+DL="$JR/Library/MobileSubstrate/DynamicLibraries"
+[ -d "$TI" ] && [ ! -e "$DL" ] && [ ! -L "$DL" ] && ln -s "$TI" "$DL"
+exit 0
